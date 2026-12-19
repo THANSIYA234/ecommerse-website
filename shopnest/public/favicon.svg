@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ShopNest favicon">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#173b2e"/>
+      <stop offset="100%" stop-color="#1d5f4d"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <path d="M34 74c0-22 16-38 38-38 10 0 18 4 26 12-5-1-10-1-14 1-15 4-24 16-25 29-1 12 8 23 19 27-8 2-17 1-26-6-8-6-13-16-18-25z" fill="#dff2e7" opacity="0.95"/>
+  <path d="M66 27c12 0 21 6 28 19-7-3-13-4-19-4-14 0-24 7-31 20 2-18 12-35 22-35z" fill="#b9e8cb"/>
+  <path d="M48 80c8 0 14-2 22-8 7-6 12-14 15-24-7 7-15 12-23 14-9 3-18 2-27-3 4 9 7 16 13 21z" fill="#f7f2e8" opacity="0.9"/>
+</svg>

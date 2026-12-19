@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useProducts } from "../../hooks/useProducts";
 import { Filter, X } from "lucide-react";
 import ProductGrid from "../../components/products/ProductGrid";
-import { CATEGORIES } from "../../data/products";
+import { CATEGORIES } from "../../data/categories";
 import "./Products.css";
 import CategoryFilter from "../../components/category/CategoryFilter";
 
@@ -28,7 +28,7 @@ const sortProducts = (products, sortId) => {
     case "name":
       return sorted.sort((a, b) => a.name.localeCompare(b.name));
     case "newest":
-      return sorted.sort((a, b) => b.id - a.id);
+      return sorted.sort((a, b) => (b.position ?? 0) - (a.position ?? 0));
     default:
       return sorted;
   }

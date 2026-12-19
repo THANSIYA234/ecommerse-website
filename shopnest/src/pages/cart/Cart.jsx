@@ -1,5 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
+import { useAuth } from "../../hooks/useAuth";
+import { placeOrder } from "../../api/OrdersApi";
+import { toFriendlyError } from "../../api/ApiClient";
 import {
   ArrowRight,
   Check,
@@ -26,7 +30,11 @@ export default function Cart() {
     itemCount,
     clearCart,
   } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState(null);
 
   const amountToFreeShipping = Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0);
   const shippingProgress = Math.min(
@@ -34,9 +42,30 @@ export default function Cart() {
     100,
   );
 
-  const placeOrder = () => {
-    clearCart();
-    setOrderPlaced(true);
+  const placeOrderNow = async () => {
+    if (!user) {
+      navigate("/login", { state: { from: "/cart" } });
+      return;
+    }
+
+    setStatus("submitting");
+    setError(null);
+
+    try {
+      await placeOrder(
+        items.map((item) => ({
+          productId: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+        })),
+      );
+      clearCart();
+      setOrderPlaced(true);
+    } catch (err) {
+      setError(toFriendlyError(err).message);
+      setStatus("idle");
+    }
   };
 
   if (orderPlaced) {
@@ -48,7 +77,10 @@ export default function Cart() {
           </span>
           <h1>Thanks for your order</h1>
           <p>Your order is confirmed. A receipt is on its way to your inbox.</p>
-          <Link to="/products" className="button button--primary">
+          <Link to="/account" className="button button--primary">
+            View my orders
+          </Link>
+          <Link to="/products" className="button button--ghost">
             Continue shopping
           </Link>
         </div>
@@ -135,12 +167,20 @@ export default function Cart() {
             </p>
           </div>
 
+          {error && (
+            <div className="form-alert form-alert--error" role="alert">
+              {error}
+            </div>
+          )}
+
           <button
             type="button"
             className="button button--primary button--block"
-            onClick={placeOrder}
+            onClick={placeOrderNow}
+            disabled={status === "submitting"}
           >
-            <Shield size={18} /> Checkout securely
+            <Shield size={18} />
+            {status === "submitting" ? "Placing order…" : "Checkout securely"}
           </button>
           <p className="cart-summary-note">
             Tax is an estimate and is confirmed at checkout.

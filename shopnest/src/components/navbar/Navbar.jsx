@@ -27,7 +27,7 @@ const NAV_LINKS = [
     to: "/products?badge=Bestseller",
     label: "Best Sellers",
     pathname: "/products",
-    search: "?badge=Best%20seller",
+    search: "?badge=Bestseller",
   },
   {
     to: "/products?onSale=true",
@@ -125,7 +125,7 @@ export default function Navbar() {
           </form>
 
           <div className="navbar-actions">
-            <Link to="/contact" className="navbar-action navbar-action--label">
+            <Link to="/account" className="navbar-action navbar-action--label">
               <User size={20} />
               <span>Account</span>
             </Link>

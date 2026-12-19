@@ -1,16 +1,13 @@
-export const CATEGORIES = [
-  { id: "beauty", label: "Beauty" },
-  { id: "electronics", label: "Electronics" },
-  { id: "home-living", label: "Home & Living" },
-  { id: "accessories", label: "Accessories" },
-  { id: "women", label: "Women" },
-  { id: "men", label: "Men" },
-  { id: "sports", label: "Sports" },
-  { id: "kids", label: "Kids" },
-  { id: "gifts", label: "Gifts" },
-];
+require("dotenv").config();
 
-export const products = [
+const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
+
+const User = require("./models/User");
+const Product = require("./models/Product");
+const { connectDB } = require("./config/db");
+
+const PRODUCTS = [
   // WOMEN
   {
     id: 1,
@@ -724,24 +721,56 @@ export const products = [
       "A stylish journal for notes, reflections, and daily planning.",
     features: ["Writing pages", "Portable design", "Thoughtful gift"],
   },
-  {
-    id: 45,
-    name: "Curated Gift Hamper",
-    category: "gifts",
-    price: 4979,
-    compareAtPrice: 6224,
-    rating: 4.8,
-    reviewCount: 96,
-    badge: "New",
-    stock: 9,
-    image:
-      "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=85",
-    description:
-      "A curated gift hamper for celebrations and special occasions.",
-    features: [
-      "Gift hamper presentation",
-      "Celebration-ready",
-      "Versatile gifting",
-    ],
-  },
 ];
+
+const seed = async () => {
+  try {
+    await connectDB();
+
+    for (const [index, product] of PRODUCTS.entries()) {
+      // The catalogue order is the order of this list; the legacy `id` field
+      // only exists to keep that order readable.
+      const { id, ...fields } = product;
+
+      await Product.findOneAndUpdate(
+        { name: fields.name },
+        { ...fields, position: index + 1 },
+        {
+          upsert: true,
+          returnDocument: "after",
+          setDefaultsOnInsert: true,
+        },
+      );
+    }
+    console.log(`Seeded ${PRODUCTS.length} products`);
+
+    const adminEmail = (
+      process.env.SEED_ADMIN_EMAIL || "admin@example.com"
+    ).toLowerCase();
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@12345";
+
+    const existingAdmin = await User.findOne({ email: adminEmail });
+    if (existingAdmin) {
+      existingAdmin.role = "admin";
+      await existingAdmin.save();
+      console.log(`Admin already present: ${adminEmail}`);
+    } else {
+      const hashed = await bcrypt.hash(adminPassword, 10);
+      await User.create({
+        name: "ShopNest Admin",
+        email: adminEmail,
+        password: hashed,
+        role: "admin",
+      });
+      console.log(`Created admin user: ${adminEmail}`);
+    }
+
+    console.log("Seed complete");
+    process.exit(0);
+  } catch (error) {
+    console.error("Seed failed:", error);
+    process.exit(1);
+  }
+};
+
+seed();

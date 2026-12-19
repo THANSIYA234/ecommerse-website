@@ -9,7 +9,7 @@ import {
 import { Link } from "react-router-dom";
 import "./Home.css";
 
-import { CATEGORIES } from "../../data/products";
+import { CATEGORIES } from "../../data/categories";
 import CategoryShowcase from "../../components/category/CategoryShowcase";
 import ProductGrid from "../../components/products/ProductGrid";
 import { useProducts } from "../../hooks/useProducts";

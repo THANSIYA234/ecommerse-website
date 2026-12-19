@@ -10,7 +10,8 @@ import {
   Pin,
   Truck,
 } from "lucide-react";
-import { submitContactMessage, toFriendlyError } from "../../api/ProductsApi";
+import { submitContactMessage } from "../../api/ProductsApi";
+import { toFriendlyError } from "../../api/ApiClient";
 
 const EMPTY_FORM = {
   name: "",
@@ -65,10 +66,7 @@ export default function Contact() {
     setSubmitError(null);
 
     try {
-      await submitContactMessage({
-        ...form,
-        submittedAt: new Date().toISOString(),
-      });
+      await submitContactMessage({ ...form });
       setStatus("sent");
       setForm(EMPTY_FORM);
     } catch (error) {

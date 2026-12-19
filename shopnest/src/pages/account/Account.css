@@ -1,0 +1,124 @@
+.account-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.account-panel {
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.account-panel h2 {
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+}
+.account-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.account-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+.account-details dt {
+  color: var(--muted);
+}
+.account-details dd {
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+.account-empty {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.account-empty a {
+  color: var(--forest-700);
+  font-weight: 600;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.order-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+.order-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.order-id {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.order-status {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--sand);
+  color: #4a4136;
+}
+.order-status--pending {
+  background: var(--sand);
+  color: #6b5a2c;
+}
+.order-status--shipped {
+  background: var(--forest-100);
+  color: var(--forest-800);
+}
+.order-status--delivered {
+  background: var(--sage-200);
+  color: var(--forest-900);
+}
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.order-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 0.88rem;
+}
+.order-date {
+  color: var(--muted);
+}
+.order-card-foot strong {
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+}

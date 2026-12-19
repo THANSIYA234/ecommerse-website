@@ -8,7 +8,8 @@ import {
 
 export const TAX_RATE = 0.08;
 export const MAX_QUANTITY = 10;
-const STORAGE_KEY = "shopnest.cart";
+// v2: product ids are now the ids issued by the API.
+const STORAGE_KEY = "shopnest.cart.v2";
 
 export const CartContext = createContext(null);
 

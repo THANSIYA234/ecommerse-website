@@ -6,6 +6,9 @@ import Products from "./pages/products/Products";
 import NotFound from "./pages/notFound/NotFound";
 import ProductDetail from "./pages/products/ProductDetails";
 import Cart from "./pages/cart/Cart";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import Account from "./pages/account/Account";
 
 export default function App() {
   return (
@@ -17,6 +20,9 @@ export default function App() {
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/account" element={<Account />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

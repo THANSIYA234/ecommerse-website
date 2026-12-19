@@ -1,5 +1,5 @@
 import { Check, Filter } from "lucide-react";
-import { CATEGORIES } from "../../data/products";
+import { CATEGORIES } from "../../data/categories";
 
 export default function CategoryFilter({
   activeCategory = "all",

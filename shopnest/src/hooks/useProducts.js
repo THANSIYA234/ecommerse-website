@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  fetchProductById,
-  fetchProducts,
-  toFriendlyError,
-} from "../api/ProductsApi";
+import { fetchProductById, fetchProducts } from "../api/ProductsApi";
+import { toFriendlyError } from "../api/ApiClient";
 
 export function useProducts() {
   const [products, setProducts] = useState([]);
