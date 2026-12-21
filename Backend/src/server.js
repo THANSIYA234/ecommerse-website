@@ -52,18 +52,12 @@ app.use(express.urlencoded({ extended: true }));
 // Request logger
 app.use(logger);
 
-router.get("/", (req, res) => {
+app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "ShopNest API is running successfully ",
-  });
-});
-
-router.get("/health", (req, res) => {
-  res.json({
-    success: true,
-    message: "ShopNest API is running",
-    timestamp: new Date().toISOString(),
+    message: "Welcome to ShopNest API 🚀",
+    documentation: "/api",
+    health: "/api/health",
   });
 });
 
