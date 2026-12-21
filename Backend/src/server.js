@@ -15,7 +15,8 @@ const PORT = process.env.PORT || 5000;
 
 // Browsers send an origin without a trailing slash, so both the configured
 // values and the incoming origin are normalised before they are compared.
-const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, "").toLowerCase();
+const normalizeOrigin = (origin) =>
+  origin.trim().replace(/\/+$/, "").toLowerCase();
 
 const allowedOrigins = [
   "http://localhost:5173",
@@ -50,6 +51,21 @@ app.use(express.urlencoded({ extended: true }));
 
 // Request logger
 app.use(logger);
+
+router.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "ShopNest API is running successfully ",
+  });
+});
+
+router.get("/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "ShopNest API is running",
+    timestamp: new Date().toISOString(),
+  });
+});
 
 // API routes
 app.use("/api", routes);
